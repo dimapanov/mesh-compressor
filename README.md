@@ -158,6 +158,8 @@ zlib makes short messages *larger*. Unishox2 saves ~30-40%. n-gram+AC saves **50
 
 Meshtastic previously used [Unishox2](https://github.com/siara-cc/Unishox2) compression (`TEXT_MESSAGE_COMPRESSED_APP`, portnum 7). It was [removed from the firmware](https://github.com/meshtastic/firmware/pull/3606) after a [remotely exploitable stack buffer overflow](https://github.com/meshtastic/firmware/issues/3841) — high-entropy input caused Unishox2 to *expand* data beyond the fixed output buffer, crashing devices.
 
+> **Update:** the output-expansion problem was addressed upstream — the Unishox2 author added max output length handling to the C and Arduino implementations ([siara-cc/Unishox2#59](https://github.com/siara-cc/Unishox2/issues/59), closed July 2024). Unishox2 remains a good fit for boards with less RAM/flash, or for languages that have not been trained here. Flagged in [#3](https://github.com/dimapanov/mesh-compressor/issues/3) by @siara-in.
+
 This project takes a fundamentally different approach that avoids these issues (see [Safety](#safety) below).
 
 ## Compression results
